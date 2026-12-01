@@ -9,17 +9,20 @@
 -->
 
 
-<html lang="en">
+<html lang="en-US">
 
 <head>
-  <title>Breaking Bytes - You're in</title>
+  <meta charset="utf-8" />
+  <title data-i18n="thanks.title">Breaking Bytes - You're in</title>
   <link rel="stylesheet" href="assets/simple.css">
   <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <meta name="description" content="Modern software analysis solutions" />
+  <meta name="description" content="Modern software analysis solutions" data-i18n-content="meta.description" />
   <meta name="robots" content="noindex" />
   <meta http-equiv="refresh" content="10; url=index.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- Sync in <head>: picks language before first paint (see i18n.js) -->
+  <script src="assets/i18n.js"></script>
 </head>
 
 <body>
@@ -31,17 +34,21 @@
       <span class="status-dot" aria-hidden="true"></span>
       <span class="status-text">SYSTEM ACTIVE</span>
     </span>
-    <span class="site-id">BREAKING&nbsp;BYTES</span>
+    <div class="lang-switch" role="group" aria-label="Language" data-i18n-aria-label="lang.label">
+      <button type="button" class="lang-btn" data-lang="en" lang="en" aria-label="English" aria-pressed="true">EN</button>
+      <span class="lang-sep" aria-hidden="true">/</span>
+      <button type="button" class="lang-btn" data-lang="es" lang="es" aria-label="Español" aria-pressed="false">ES</button>
+    </div>
   </header>
 
   <main>
     <div class="center">
       <div class="hero">
         <p class="signup-label">STATUS: 200 OK</p>
-        <h1>You've been added to the list!</h1>
-        <p class="tagline">Thanks for sharing the ride with us.</p>
-        <a class="thanks-link" href="index.html">&larr; BACK&nbsp;TO&nbsp;BASE</a>
-        <p class="thanks-note">AUTO-RETURN IN 10S</p>
+        <h1 data-i18n="thanks.heading">You've been added to the list!</h1>
+        <p class="tagline" data-i18n="thanks.tagline">Thanks for sharing the ride with us.</p>
+        <a class="thanks-link" href="index.html" data-i18n="thanks.back">&larr; BACK&nbsp;TO&nbsp;BASE</a>
+        <p class="thanks-note" data-i18n="thanks.note">AUTO-RETURN IN 10S</p>
       </div>
     </div>
   </main>

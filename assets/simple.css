@@ -77,6 +77,49 @@ main,
   50% { opacity: 0.35; }
 }
 
+/* Language switch (top right) */
+
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.lang-btn {
+  font: inherit;
+  letter-spacing: inherit;
+  color: var(--dim);
+  background: none;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  padding: 2px 0;
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.lang-btn:hover {
+  color: var(--fg);
+}
+
+.lang-btn[aria-pressed="true"] {
+  color: var(--red);
+  border-bottom-color: var(--red-dim);
+}
+
+.lang-btn:focus-visible {
+  outline: 2px solid var(--red-bright);
+  outline-offset: 2px;
+}
+
+.lang-sep {
+  opacity: 0.5;
+}
+
+/* Set by i18n.js for non-default languages until strings are swapped in */
+html.i18n-pending body {
+  visibility: hidden;
+}
+
 /* Centered Image Code */
 
 main {

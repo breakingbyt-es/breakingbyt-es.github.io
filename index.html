@@ -9,16 +9,19 @@
 -->
 
 
-<html lang="en">
+<html lang="en-US">
 
 <head>
-  <title>Breaking Bytes</title>
+  <meta charset="utf-8" />
+  <title data-i18n="index.title">Breaking Bytes</title>
   <link rel="stylesheet" href="assets/simple.css">
   <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <meta name="description" content="Modern software analysis solutions" />
+  <meta name="description" content="Modern software analysis solutions" data-i18n-content="meta.description" />
   <meta name="keywords" content="modern software analysis solutions reversing android native security research" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- Sync in <head>: picks language before first paint (see i18n.js) -->
+  <script src="assets/i18n.js"></script>
 </head>
 
 <body>
@@ -30,26 +33,31 @@
       <span class="status-dot" aria-hidden="true"></span>
       <span class="status-text">SYSTEM ACTIVE</span>
     </span>
-    <span class="site-id">BREAKING&nbsp;BYTES</span>
+    <div class="lang-switch" role="group" aria-label="Language" data-i18n-aria-label="lang.label">
+      <button type="button" class="lang-btn" data-lang="en" lang="en" aria-label="English" aria-pressed="true">EN</button>
+      <span class="lang-sep" aria-hidden="true">/</span>
+      <button type="button" class="lang-btn" data-lang="es" lang="es" aria-label="Español" aria-pressed="false">ES</button>
+    </div>
   </header>
 
   <main>
     <div class="center">
       <div class="hero">
-        <img src="assets/logo.png" alt="Breaking Bytes logo" class="logo" />
-        <h1>Building a smarter world</h1>
-        <p class="tagline">Bringing intelligence to the physical world.</p>
+        <img src="assets/logo.png" alt="Breaking Bytes logo" class="logo" data-i18n-alt="index.logoAlt" />
+        <h1 data-i18n="index.heading">Building a smarter world</h1>
+        <p class="tagline" data-i18n="index.tagline">Bringing intelligence to the physical world.</p>
 
         <!-- Formgrid signup: redirects to thanks.html after submission -->
         <form class="signup" action="https://formgrid.dev/api/f/lcwc0n41" method="POST">
-          <p class="signup-label">STAY IN THE LOOP</p>
+          <p class="signup-label" data-i18n="signup.label">STAY IN THE LOOP</p>
           <div class="signup-row">
-            <label class="visually-hidden" for="email">Email address</label>
+            <label class="visually-hidden" for="email" data-i18n="signup.emailLabel">Email address</label>
             <input class="signup-input" type="email" id="email" name="email"
-                   placeholder="you@example.com" required autocomplete="email" />
+                   placeholder="you@example.com" data-i18n-placeholder="signup.emailPlaceholder"
+                   required autocomplete="email" />
             <!-- Honeypot: hidden from humans, bots fill it in -->
             <input type="text" name="_gotcha" class="visually-hidden" tabindex="-1" autocomplete="off" />
-            <button class="signup-btn" type="submit">NOTIFY&nbsp;ME</button>
+            <button class="signup-btn" type="submit" data-i18n="signup.button">NOTIFY&nbsp;ME</button>
           </div>
         </form>
       </div>
