@@ -20,7 +20,6 @@ const load = ({ timeZone = "America/New_York", languages = ["en-US"], saved = nu
                 storageThrows = false, elements = {} } = {}) => {
   const store = new Map(saved === null ? [] : [["bb-lang", saved]]);
   const listeners = {};
-  const events = [];
   const classes = new Set();
   const context = {
     Intl: { DateTimeFormat: () => ({ resolvedOptions: () => ({ timeZone }) }) },
@@ -29,11 +28,9 @@ const load = ({ timeZone = "America/New_York", languages = ["en-US"], saved = nu
       getItem: (k) => { if (storageThrows) throw new Error("denied"); return store.get(k) ?? null; },
       setItem: (k, v) => { if (storageThrows) throw new Error("denied"); store.set(k, v); },
     },
-    CustomEvent: class { constructor(type, init) { this.type = type; this.detail = init.detail; } },
     document: {
       documentElement: { lang: "", classList: { add: (c) => classes.add(c), remove: (c) => classes.delete(c) } },
       addEventListener: (type, fn) => { listeners[type] = fn; },
-      dispatchEvent: (e) => events.push(e),
       querySelectorAll: (sel) => elements[sel] ?? [],
     },
   };
@@ -42,7 +39,7 @@ const load = ({ timeZone = "America/New_York", languages = ["en-US"], saved = nu
   return {
     I18N: vm.runInContext("I18N", context),
     html: context.document.documentElement,
-    classes, store, events,
+    classes, store,
     ready: () => listeners.DOMContentLoaded(),
   };
 };
@@ -92,13 +89,13 @@ test("blocked storage falls back to detection and still switches", () => {
   assert.equal(I18N.strings().htmlLang, "en-US");
 });
 
-test("setLang persists, translates marked elements and notifies", () => {
+test("setLang persists and translates marked elements", () => {
   const heading = fakeElement({ i18n: "index.heading" });
   const input = fakeElement({}, { "data-i18n-placeholder": "signup.emailPlaceholder" });
   const en = fakeElement({ lang: "en" });
   const es = fakeElement({ lang: "es" });
   en.addEventListener = es.addEventListener = () => {};
-  const { I18N, html, classes, store, events, ready } = load({
+  const { I18N, html, classes, store, ready } = load({
     timeZone: "Europe/Madrid",
     elements: {
       "[data-i18n]": [heading],
@@ -121,14 +118,12 @@ test("setLang persists, translates marked elements and notifies", () => {
   assert.equal(en.attrs["aria-pressed"], "true");
   assert.equal(es.attrs["aria-pressed"], "false");
   assert.equal(store.get("bb-lang"), "en");
-  assert.deepEqual(events.map((e) => [e.type, e.detail.lang]), [["langchange", "en"]]);
 });
 
 test("clicking the already-detected language persists it", () => {
-  const { I18N, store, events } = load({ timeZone: "Europe/Madrid" });
+  const { I18N, store } = load({ timeZone: "Europe/Madrid" });
   I18N.setLang("es");
   assert.equal(store.get("bb-lang"), "es");
-  assert.equal(events.length, 0);
 });
 
 test("every page key is translated in both languages", () => {
@@ -141,6 +136,5 @@ test("every page key is translated in both languages", () => {
     for (const key of keys) {
       assert.equal(typeof I18N.strings()[key], "string", `${lang}: ${key}`);
     }
-    assert.ok(I18N.strings().status.length > 0);
   }
 });

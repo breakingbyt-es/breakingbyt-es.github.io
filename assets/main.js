@@ -3,25 +3,28 @@
   2026/11/03
 
   Landing page behavior: rotating status label + Vanta topology background.
-  Requires i18n.js, p5.js and vanta.topology to be loaded first (see index.html).
+  Requires p5.js and vanta.topology to be loaded first (see index.html).
 
   Breaking Bytes S.L. 2026
 */
 
 "use strict";
 
-// Random status label from the active language's set, rotating on a timer
+// Random status label from a fixed set, rotating on a timer.
+// Intentionally English (US) only: never localized.
+const STATUS_TEXTS = [
+  "DEVELOPING...", "RESEARCHING...", "ANALYZING MARKETS...",
+  "MONITORING COMPETITION...", "COMBOBULATING...", "CODING...",
+  "BABYSITTING LLMS..."];
 const statusEl = document.querySelector(".status-text");
 let lastStatus = -1;
 const rollStatus = () => {
-  const texts = I18N.strings().status;
   let i;
-  do { i = Math.floor(Math.random() * texts.length); }
-  while (i === lastStatus && texts.length > 1);
+  do { i = Math.floor(Math.random() * STATUS_TEXTS.length); }
+  while (i === lastStatus && STATUS_TEXTS.length > 1);
   lastStatus = i;
-  statusEl.textContent = texts[i];
+  statusEl.textContent = STATUS_TEXTS[i];
 };
-document.addEventListener("langchange", rollStatus);
 rollStatus();
 setInterval(rollStatus, 4000);
 
