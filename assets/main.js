@@ -10,10 +10,11 @@
 
 "use strict";
 
-// Random status label from a fixed set, rotating on a timer
+// Random status label from a fixed set, rotating on a timer.
+// Intentionally English (US) only: never localized.
 const STATUS_TEXTS = [
-  "DEVELOPING...", "RESEARCHING...", "ANALYZING MARKETS...", 
-  "MONITORING COMPETITION...", "COMBOBULATING...", "CODING...", 
+  "DEVELOPING...", "RESEARCHING...", "ANALYZING MARKETS...",
+  "MONITORING COMPETITION...", "COMBOBULATING...", "CODING...",
   "BABYSITTING LLMS..."];
 const statusEl = document.querySelector(".status-text");
 let lastStatus = -1;
